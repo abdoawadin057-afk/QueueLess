@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "لوحة التحكم";
+    var logs = ViewBag.Logs as List<string> ?? new();
+}
+
+<div class="mb-4">
+    <h3 class="fw-bold">لوحة التحكم المباشرة</h3>
+    <p class="text-muted">نظرة سريعة على حالة الانتظار والطلبات العاجلة والخدمة الجارية.</p>
+</div>
+
+<div class="row g-3 mb-4 text-center">
+    <div class="col-6 col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small">في الانتظار</div>
+            <div class="fs-2 fw-bold text-primary">@ViewBag.Waiting</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small">حالات عاجلة</div>
+            <div class="fs-2 fw-bold text-danger">@ViewBag.Urgent</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small">يُخدم الآن</div>
+            <div class="fs-2 fw-bold text-success">@ViewBag.Serving</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-3">
+            <div class="text-muted small">تم إنهاؤه</div>
+            <div class="fs-2 fw-bold text-secondary">@ViewBag.Done</div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4">
+    <h5 class="fw-bold mb-3">آخر الأحداث</h5>
+    @if (logs.Count == 0)
+    {
+        <p class="text-muted mb-0">لا توجد أحداث مسجلة حتى الآن.</p>
+    }
+    else
+    {
+        <ul class="list-group list-group-flush">
+            @foreach (var item in logs)
+            {
+                <li class="list-group-item">@item</li>
+            }
+        </ul>
+    }
+</div>

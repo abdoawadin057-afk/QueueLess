@@ -1,0 +1,26 @@
+﻿@model List<QueueLess.Models.PlaceItem>
+@{
+    ViewData["Title"] = "اختيار المكان";
+}
+
+<div class="mb-4">
+    <h3 class="fw-bold">اختر المكان المطلوب</h3>
+    <p class="text-muted">اضغط على أي مكان لعرض الأقسام وبدء حجز تذكرة الدور.</p>
+</div>
+
+<div class="row g-4">
+    @foreach (var place in Model)
+    {
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 p-3">
+                <img src="~/images/@place.ImageFile" alt="@place.Name" class="place-img mb-3" />
+                <h5 class="fw-bold mb-1">@place.Name</h5>
+                <p class="text-muted small mb-2">الأقسام: @place.DepartmentsCsv</p>
+                <p class="small text-secondary mb-3">متوسط الانتظار: @place.AvgMinutes دقائق</p>
+                <a href="/Home/Booking?place=@Uri.EscapeDataString(place.Name)" class="btn btn-primary mt-auto w-100">
+                    حجز في @place.Name
+                </a>
+            </div>
+        </div>
+    }
+</div>

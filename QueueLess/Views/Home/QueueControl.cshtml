@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "استدعاء الدور";
+    var places = ViewBag.Places as List<QueueLess.Models.PlaceItem> ?? new();
+    string selectedPlace = ViewBag.SelectedPlace as string ?? "";
+    var queue = ViewBag.Queue as List<QueueLess.Models.TicketItem> ?? new();
+    var current = ViewBag.Current as QueueLess.Models.TicketItem;
+}
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card p-4">
+            <h4 class="fw-bold mb-3">تحكم الطابور</h4>
+
+            <form method="get" action="/Home/QueueControl" class="mb-3">
+                <label class="form-label fw-bold">تصفية حسب المكان</label>
+                <select name="place" class="form-select" onchange="this.form.submit()">
+                    <option value="">كل الأماكن</option>
+                    @foreach (var p in places)
+                    {
+                        <option value="@p.Name" selected="@(p.Name == selectedPlace)">@p.Name</option>
+                    }
+                </select>
+            </form>
+
+            <form method="post" action="/Home/CallNext">
+                <input type="hidden" name="place" value="@selectedPlace" />
+                <button type="submit" class="btn btn-success w-100 py-2 fw-bold">استدعاء الدور التالي</button>
+            </form>
+
+            <hr />
+
+            <div class="text-center">
+                <div class="text-muted small">الرقم الجاري خدمته الآن</div>
+                @if (current == null)
+                {
+                    <div class="fs-2 fw-bold text-secondary mt-1">---</div>
+                }
+                else
+                {
+                    <div class="display-5 fw-bold text-success mt-1">@current.Number</div>
+                    <div class="small text-muted">@current.PlaceName - @current.Department (@current.ClientName)</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">قائمة الانتظار (الأولوية للعاجل ثم الأقدم)</h5>
+            @if (queue.Count == 0)
+            {
+                <p class="text-muted mb-0">لا يوجد مراجعون في قائمة الانتظار حالياً.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>الرقم</th>
+                                <th>المكان</th>
+                                <th>القسم</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var t in queue)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@t.Number</td>
+                                    <td>@t.PlaceName</td>
+                                    <td>@t.Department</td>
+                                    <td>
+                                        <span class="badge @(t.IsUrgent ? "bg-danger" : "bg-primary")">
+                                            @(t.IsUrgent ? "عاجل" : "عادي")
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
